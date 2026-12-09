@@ -1,0 +1,66 @@
+
+let applications = JSON.parse(
+  localStorage.getItem("applications") || "[]"
+);
+
+const form = document.getElementById("applicationForm");
+
+form.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const internship = document.getElementById("internship").value.trim();
+  const message = document.getElementById("message").value.trim();
+
+  if (name.length < 2 || message.length < 10) {
+    document.getElementById("result").textContent =
+      "Please enter valid details.";
+    return;
+  }
+
+  const application = {
+    name,
+    email,
+    internship,
+    message
+  };
+
+  applications.push(application);
+
+  localStorage.setItem(
+    "applications",
+    JSON.stringify(applications)
+  );
+
+  document.getElementById("result").textContent =
+    "Application submitted successfully!";
+
+  form.reset();
+  displayApplications();
+});
+
+function displayApplications() {
+  const output = document.getElementById("applications");
+  output.innerHTML = "";
+
+  applications.forEach(app => {
+    const div = document.createElement("div");
+    div.className = "application";
+
+    const heading = document.createElement("h3");
+    heading.textContent = app.name;
+
+    const details = document.createElement("p");
+    details.textContent =
+      app.email + " | " + app.internship;
+
+    const description = document.createElement("p");
+    description.textContent = app.message;
+
+    div.append(heading, details, description);
+    output.appendChild(div);
+  });
+}
+
+displayApplications();
