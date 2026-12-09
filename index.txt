@@ -1,0 +1,25 @@
+
+<div class="container">
+  <h1>Internship Application Portal</h1>
+
+  <form id="applicationForm">
+    <input id="name" placeholder="Enter your name" required>
+
+    <input id="email" type="email"
+      placeholder="Enter your email" required>
+
+    <input id="internship"
+      placeholder="Internship name" required>
+
+    <textarea id="message"
+      placeholder="Why do you want this internship?"
+      required></textarea>
+
+    <button type="submit">Submit Application</button>
+  </form>
+
+  <p id="result"></p>
+
+  <h2>Submitted Applications</h2>
+  <div id="applications"></div>
+</div>
